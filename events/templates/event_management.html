@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Event Management • BashLab{% endblock %}
+
+{% block content %}
+
+<section class="container mt-2">
+  <div class="card">
+    <h1>Event Management</h1>
+    <p>Manage events as an administrator.</p>
+
+    <div class="events-grid">
+      {% for event in events %}
+      <div class="event-card">
+        {% if event.image %}
+        <img src="{{ event.image.url }}" class="event-card__image" alt="{{ event.title }}">
+        {% endif %}
+        <div class="event-card__content">
+          <div class="event-card__meta">
+            {% if event.is_paid %}
+              <span class="badge badge--paid">Paid</span>
+            {% else %}
+              <span class="badge badge--free">Free</span>
+            {% endif %}
+            <span class="text-muted">{{ event.event_date }}</span>
+          </div>
+          <h3 class="event-card__title">{{ event.title }}</h3>
+          <p class="event-card__info">{{ event.location }}</p>
+          <p class="event-card__info">{{ event.registrations.count }} registrations</p>
+          <div class="event-card__actions">
+            <a href="#" class="btn btn-ghost">Edit</a>
+            <a href="#" class="btn btn-ghost">Delete</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No events found.</p>
+      {% endfor %}
+    </div>
+
+    <div class="mt-2">
+      <a href="#" class="btn btn-primary">Create New Event</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

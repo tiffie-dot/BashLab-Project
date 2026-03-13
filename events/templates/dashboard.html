@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Event Dashboard</h2>
+
+<div class="stats">
+
+<div class="card">
+<h3>Total Events</h3>
+<p>{{ total_events }}</p>
+</div>
+
+<div class="card">
+<h3>Total Registrations</h3>
+<p>{{ total_registrations }}</p>
+</div>
+
+</div>
+
+<h3>Events</h3>
+
+{% for event in events %}
+
+<div class="event-card">
+
+<h4>{{ event.title }}</h4>
+
+<p>Date: {{ event.event_date }}</p>
+
+<p>Registrations: {{ event.registration_count }}</p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

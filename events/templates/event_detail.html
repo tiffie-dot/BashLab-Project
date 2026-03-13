@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ event.title }} • BashLab{% endblock %}
+
+{% block content %}
+
+<section class="container mt-2">
+  <div class="page-grid">
+    <div>
+      {% if event.image %}
+      <img src="{{ event.image.url }}" alt="{{ event.title }}" style="width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+      {% endif %}
+    </div>
+
+    <div>
+      <div class="event-card__meta mb-1">
+        {% if event.is_paid %}
+          <span class="badge badge--paid">Paid Event</span>
+        {% else %}
+          <span class="badge badge--free">Free Event</span>
+        {% endif %}
+        <span class="text-muted">{{ event.event_date }}</span>
+      </div>
+
+      <h1>{{ event.title }}</h1>
+      <p class="text-muted">{{ event.description }}</p>
+
+      <div class="card mb-2">
+        <div class="card-row">
+          <span>Location</span>
+          <strong>{{ event.location }}</strong>
+        </div>
+        <div class="card-row">
+          <span>Date</span>
+          <strong>{{ event.event_date }}</strong>
+        </div>
+        {% if event.regular_price > 0 or event.vip_price > 0 %}
+        <div class="card-row">
+          <span>Ticket Prices</span>
+          <strong>Regular: ${{ event.regular_price }} | VIP: ${{ event.vip_price }}</strong>
+        </div>
+        {% endif %}
+        <div class="card-row">
+          <span>Registrations</span>
+          <strong>{{ event.registrations.count }}</strong>
+        </div>
+      </div>
+
+      <a href="{% url 'register' event.id %}" class="btn btn-primary">Register Now</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

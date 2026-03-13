@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>✅ Registration Complete!</h2>
+    <p>You have successfully registered for <strong>{{ registration.event.title }}</strong>.</p>
+
+    {% if registration.qr_code %}
+        <p>Here’s your QR code:</p>
+        <img src="{{ registration.qr_code.url }}" alt="QR Code" style="max-width:200px;">
+        <p>A confirmation email with your QR code has also been sent to <strong>{{ registration.email }}</strong>.</p>
+    {% else %}
+        <p>This event is free. See you at the event!</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="btn btn-primary mt-3">Back to Home</a>
+</div>
+{% endblock %}

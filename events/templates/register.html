@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register for {{ event.title }} • BashLab{% endblock %}
+
+{% block content %}
+
+<section class="container mt-2">
+  <div class="form-card">
+    <h1 class="form-card__title">Register for "{{ event.title }}"</h1>
+
+    <div class="event-card__meta mb-2">
+      {% if event.is_paid %}
+        <span class="badge badge--paid">Paid Event</span>
+      {% else %}
+        <span class="badge badge--free">Free Event</span>
+      {% endif %}
+      <span class="text-muted">{{ event.event_date }}</span>
+    </div>
+
+    <form method="post" class="form-row">
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="{{ form.name.id_for_label }}">Full Name</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+          <small>{{ form.name.errors.0 }}</small>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <small>{{ form.email.errors.0 }}</small>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.phone.id_for_label }}">Phone</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}
+          <small>{{ form.phone.errors.0 }}</small>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.ticket_type.id_for_label }}">Ticket Type</label>
+        {{ form.ticket_type }}
+        {% if form.ticket_type.errors %}
+          <small>{{ form.ticket_type.errors.0 }}</small>
+        {% endif %}
+        <small>
+          {% if event.regular_price > 0 or event.vip_price > 0 %}
+            Regular: ${{ event.regular_price }} | VIP: ${{ event.vip_price }}
+          {% else %}
+            Free event
+          {% endif %}
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit Registration</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

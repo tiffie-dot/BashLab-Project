@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Payment • BashLab{% endblock %}
+
+{% block content %}
+
+<section class="container mt-2">
+  <div class="form-card">
+    <h1 class="form-card__title">Complete Payment</h1>
+
+    <div class="card mb-2">
+      <div class="card-row">
+        <span>Event</span>
+        <strong>{{ event.title }}</strong>
+      </div>
+      <div class="card-row">
+        <span>Ticket Type</span>
+        <strong>{{ registration.get_ticket_type_display }}</strong>
+      </div>
+      <div class="card-row">
+        <span>Price</span>
+        <strong>${{ registration.price }}</strong>
+      </div>
+      <div class="card-row">
+        <span>Name</span>
+        <strong>{{ registration.name }}</strong>
+      </div>
+      <div class="card-row">
+        <span>Email</span>
+        <strong>{{ registration.email }}</strong>
+      </div>
+    </div>
+
+    {% if paid %}
+    <div class="text-center">
+      <div class="mb-2">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-success" style="color: var(--color-success); margin: 0 auto;">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22,4 12,14.01 9,11.01"/>
+        </svg>
+      </div>
+      <h2>Payment Received!</h2>
+      <p class="text-muted">Your QR code ticket has been generated and emailed to you.</p>
+      <div class="mt-2">
+        {% if registration.qr_code %}
+          <img src="{{ registration.qr_code.url }}" alt="QR Code" style="max-width: 200px; margin: 1rem auto; border-radius: 12px; box-shadow: var(--shadow-sm);">
+        {% else %}
+          <p>QR Code not available.</p>
+        {% endif %}
+      </div>
+      <div class="mt-2">
+        <a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+      </div>
+    </div>
+    <script>
+      alert('Registration and Payment Successful! Your QR code ticket has been generated.');
+    </script>
+    {% else %}
+    <form method="post" class="mt-2">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary">Confirm Payment</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
